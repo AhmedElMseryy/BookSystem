@@ -24,6 +24,7 @@ class AdminPanelProvider extends PanelProvider
     public function panel(Panel $panel): Panel
     {
         return $panel
+            ->spa()
             ->default()
             ->id('admin')
             ->path('admin')
@@ -54,6 +55,15 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+
+            ->profile()
+            ->simpleProfilePage(false)
+            ->brandLogo(asset('images/book.png'))
+            ->brandLogoHeight('50px')
+            ->favicon(asset('images/book.png'))
+            ->darkModeBrandLogo(asset('images/book2.png'))
+            ->sidebarCollapsibleOnDesktop()
+        ;
     }
 }
