@@ -18,4 +18,9 @@ class Book extends Model
     {
         return $this->belongsTo(Author::class);
     }
+
+    public function borrowings()
+    {
+        return $this->hasMany(Borrowing::class);
+    }
 }
