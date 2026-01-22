@@ -12,6 +12,10 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
+    public function getRouteKeyName()
+    {
+        return "name";
+    }
     /**
      * The attributes that are mass assignable.
      *

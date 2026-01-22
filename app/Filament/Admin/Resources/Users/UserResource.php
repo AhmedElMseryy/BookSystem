@@ -13,20 +13,43 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class UserResource extends Resource
 {
+    #--------------------------------------Customize Eloquent QUERY
+    public static function getEloquentQuery(): Builder
+    {
+        return static::getModel()::query()->where('email_verified_at', '!=', null);
+    }
+
+    #--------------------------------------NAVIGATION
+    protected static bool $shouldRegisterNavigation = true;
+    protected static ?string $navigationLabel = 'customers';
+
+    public static function getNavigationBadge(): ?string
+    {
+        return User::count();
+    }
+
+    #--------------------------------------LABELS
+    protected static ?string $modelLabel = 'user';
+    protected static ?string $pluralModelLabel = 'users';
+
+
     protected static ?string $model = User::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-users';
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    #--------------------------------------FORM
     public static function form(Schema $schema): Schema
     {
         return UserForm::configure($schema);
     }
 
+    #--------------------------------------TABLE
     public static function table(Table $table): Table
     {
         return UsersTable::configure($table);

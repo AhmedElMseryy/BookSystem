@@ -6,6 +6,7 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -64,6 +65,12 @@ class AdminPanelProvider extends PanelProvider
             ->favicon(asset('images/book.png'))
             ->darkModeBrandLogo(asset('images/book2.png'))
             ->sidebarCollapsibleOnDesktop()
+
+            // ->navigationGroups([
+            //     NavigationGroup::make()
+            //         ->label('Shop')
+            //         ->icon('heroicon-o-shopping-cart'),
+            // ])
         ;
     }
 }
