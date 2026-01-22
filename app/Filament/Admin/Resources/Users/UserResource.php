@@ -25,7 +25,7 @@ class UserResource extends Resource
 
     #--------------------------------------NAVIGATION
     protected static bool $shouldRegisterNavigation = true;
-    protected static ?string $navigationLabel = 'customers';
+    // protected static ?string $navigationLabel = 'customers';
 
     public static function getNavigationBadge(): ?string
     {
@@ -39,7 +39,7 @@ class UserResource extends Resource
 
     protected static ?string $model = User::class;
 
-    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-users';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-user-group';
 
     protected static ?string $recordTitleAttribute = 'name';
 
