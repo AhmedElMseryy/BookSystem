@@ -66,11 +66,16 @@ class AdminPanelProvider extends PanelProvider
             ->darkModeBrandLogo(asset('images/book2.png'))
             ->sidebarCollapsibleOnDesktop()
 
-            // ->navigationGroups([
-            //     NavigationGroup::make()
-            //         ->label('Shop')
-            //         ->icon('heroicon-o-shopping-cart'),
-            // ])
+            ->navigationGroups([
+                NavigationGroup::make()
+                    ->label('Library Management'),
+
+                NavigationGroup::make()
+                    ->label('Borroweing Management'),
+
+                NavigationGroup::make()
+                    ->label('Administration'),
+            ])
         ;
     }
 }

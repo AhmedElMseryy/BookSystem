@@ -14,6 +14,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use UnitEnum;
 
 class UserResource extends Resource
 {
@@ -24,8 +25,10 @@ class UserResource extends Resource
     }
 
     #--------------------------------------NAVIGATION
-    protected static bool $shouldRegisterNavigation = true;
+    protected static string | UnitEnum | null $navigationGroup = 'Administration';
     // protected static ?string $navigationLabel = 'customers';
+    protected static bool $shouldRegisterNavigation = true;
+
 
     public static function getNavigationBadge(): ?string
     {
