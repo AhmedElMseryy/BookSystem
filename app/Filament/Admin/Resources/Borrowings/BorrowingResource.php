@@ -24,7 +24,7 @@ class BorrowingResource extends Resource
     protected static string | UnitEnum | null $navigationGroup = 'Borroweing Management';
 
 
-    protected static ?string $recordTitleAttribute = 'name';
+    // protected static ?string $recordTitleAttribute = 'name';
 
     public static function form(Schema $schema): Schema
     {

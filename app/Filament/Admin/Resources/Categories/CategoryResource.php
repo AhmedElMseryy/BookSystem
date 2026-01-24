@@ -28,11 +28,13 @@ class CategoryResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    #--------------------------------------FORM
     public static function form(Schema $schema): Schema
     {
         return CategoryForm::configure($schema);
     }
 
+    #--------------------------------------TABLE
     public static function table(Table $table): Table
     {
         return CategoriesTable::configure($table);
@@ -45,6 +47,7 @@ class CategoryResource extends Resource
         ];
     }
 
+    #--------------------------------------PAGES
     public static function getPages(): array
     {
         return [

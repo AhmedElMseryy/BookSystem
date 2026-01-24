@@ -16,4 +16,12 @@ class EditCategory extends EditRecord
             DeleteAction::make(),
         ];
     }
+
+    #--------------------------------------Customizing data before filling the form
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        $data['name'] = 'Ahmed Elmsery';
+
+        return $data;
+    }
 }
